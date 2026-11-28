@@ -1,0 +1,131 @@
+
+.restaurant-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #eeeeee;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+}
+
+/* Image */
+
+.restaurant-image {
+  width: 100%;
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+}
+
+.restaurant-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.restaurant-card:hover .restaurant-image img {
+  transform: scale(1.08);
+}
+
+/* Offer */
+
+.restaurant-offer {
+  position: absolute;
+  bottom: 15px;
+  left: 12px;
+  background: #e85d04;
+  color: white;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 5px;
+}
+
+/* Featured */
+
+.featured-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fff;
+  color: #e85d04;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 5px;
+  letter-spacing: 0.5px;
+}
+
+/* Details */
+
+.restaurant-details {
+  padding: 18px;
+}
+
+.restaurant-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.restaurant-title h2 {
+  font-size: 19px;
+  color: #252525;
+  margin: 0;
+}
+
+.restaurant-rating {
+  background: #168b45;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Cuisines */
+
+.restaurant-cuisines {
+  color: #888;
+  font-size: 13px;
+  margin: 12px 0 16px;
+}
+
+/* Meta information */
+
+.restaurant-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.restaurant-meta span {
+  color: #555;
+  font-size: 13px;
+}
+
+/* Location */
+
+.restaurant-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.restaurant-location i {
+  color: #e85d04;
+}

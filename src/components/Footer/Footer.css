@@ -1,0 +1,147 @@
+
+.footer {
+    background: #202020;
+    color: #ffffff;
+    padding: 55px 7% 20px;
+    margin-top: 60px;
+}
+
+/* Main Container */
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 45px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* Brand Section */
+
+.footer-brand img {
+    width: 145px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    color: #bdbdbd;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 280px;
+}
+
+/* Social Links */
+
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.footer-social a {
+    text-decoration: none;
+    color: #ff704f;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    color: #ffffff;
+}
+
+/* Footer Headings */
+
+.footer-container h3 {
+    font-size: 18px;
+    margin-bottom: 22px;
+    color: #ffffff;
+    position: relative;
+}
+
+.footer-container h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 35px;
+    height: 3px;
+    background: #ff6347;
+    border-radius: 5px;
+}
+
+/* Footer Links */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-links a {
+    color: #bdbdbd;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+    width: fit-content;
+}
+
+.footer-links a:hover {
+    color: #ff6347;
+    transform: translateX(5px);
+}
+
+/* Contact */
+
+.footer-contact p {
+    color: #bdbdbd;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* Bottom Section */
+
+.footer-bottom {
+    max-width: 1250px;
+    margin: 45px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid #444444;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    color: #999999;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+}
+
+@media (max-width: 550px) {
+    .footer {
+        padding: 40px 6% 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}

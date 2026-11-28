@@ -1,0 +1,177 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.hero {
+  min-height: 85vh;
+  background: linear-gradient(
+    120deg,
+    #100c08,
+    #241307,
+    #100c08
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 7%;
+  gap: 50px;
+  overflow: hidden;
+}
+
+/* Left Content */
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.welcome {
+  color: #f5a623;
+  font-size: 23px;
+  font-style: italic;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  color: #fff;
+  font-size: 58px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.hero-content h1 span {
+  color: #f5a623;
+}
+
+.hero-description {
+  color: #d2cbc3;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.order-btn,
+.menu-btn {
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.order-btn {
+  background: #f5a623;
+  color: #15100a;
+  border: 2px solid #f5a623;
+}
+
+.order-btn:hover {
+  background: #fff;
+  border-color: #fff;
+  transform: translateY(-4px);
+}
+
+.menu-btn {
+  background: transparent;
+  color: white;
+  border: 2px solid #f5a623;
+}
+
+.menu-btn:hover {
+  background: #f5a623;
+  color: #15100a;
+  transform: translateY(-4px);
+}
+
+/* Features */
+
+.hero-features {
+  display: flex;
+  gap: 25px;
+  margin-top: 45px;
+  flex-wrap: wrap;
+}
+
+.hero-features div {
+  color: #fff;
+  font-size: 15px;
+}
+
+/* Right Image */
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 550px;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 50% 20% 50% 20%;
+  border: 5px solid #f5a623;
+  box-shadow: 0 0 35px rgba(245, 166, 35, 0.3);
+  transition: 0.4s;
+}
+
+.hero-image img:hover {
+  transform: scale(1.04);
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 5%;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-buttons,
+  .hero-features {
+    justify-content: center;
+  }
+
+  .hero-image img {
+    height: 350px;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-image img {
+    height: 260px;
+  }
+}

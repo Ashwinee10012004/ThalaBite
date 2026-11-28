@@ -1,0 +1,81 @@
+
+.filter-container {
+    width: 100%;
+    padding: 25px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Heading */
+
+.filter-heading h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #252525;
+    margin-bottom: 8px;
+}
+
+.filter-heading p {
+    font-size: 15px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Filter Buttons */
+
+.filter-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.filter-buttons button {
+    padding: 11px 25px;
+    border: 1px solid #e5e5e5;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.filter-buttons button:hover {
+    border-color: #ff6347;
+    color: #ff6347;
+    background: #fff5f1;
+    transform: translateY(-2px);
+}
+
+/* Active Button */
+
+.filter-buttons button.active {
+    background: #ff6347;
+    color: white;
+    border-color: #ff6347;
+    box-shadow: 0 4px 12px rgba(255, 99, 71, 0.2);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .filter-heading h2 {
+        font-size: 24px;
+    }
+
+    .filter-heading p {
+        font-size: 13px;
+    }
+
+    .filter-buttons {
+        gap: 10px;
+    }
+
+    .filter-buttons button {
+        padding: 9px 18px;
+        font-size: 13px;
+    }
+}
