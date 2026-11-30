@@ -6,17 +6,17 @@ import AllRestaurant from './pages/RestaurantPage/AllRestaurant'
 import RestaurantDetails from './pages/RestaurantDetails/RestaurantDetails'
 import Footer from './components/Footer/Footer'
 import PageNotFound from './pages/PageNotFound/PageNotFound'
+import Cart from './pages/Cart/Cart'
 
 const App = () => {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/ThalaBite">
     <Navbar/>
     <Routes>
       <Route path='/' element={<Home/>}/>
       <Route path='/restaurant' element={<AllRestaurant/>}/>
-      <Route path='/cart' element={<Home/>}/>
+      <Route path='/cart' element={<Cart/>}/>
       <Route path='/profile' element={<Home/>}/>
-      <Route path='/restaurant' element={<AllRestaurant/>}/>
       <Route path='/restaurant/:id' element={<RestaurantDetails/>}/>
       <Route path='*' element={<PageNotFound/>}/>
     </Routes>

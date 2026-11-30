@@ -1,110 +1,133 @@
 
-import React from 'react';
-import { useParams } from 'react-router-dom';
-import { restaurant_list } from '../../assets/frontend_assets/assets';
-import './RestaurantDetails.css';
+import { useParams } from "react-router-dom";
+import { restaurant_list, food_list } from "../../assets/frontend_assets/assets";
+import "./RestaurantDetails.css";
+import { useContext } from "react";
+import { CartContextData } from "../../Context/CartContext";
 
 const RestaurantDetails = () => {
-    const { id } = useParams();
+  const { id } = useParams();
+  const {addToCart}=useContext(CartContextData)
 
-    const restaurant = restaurant_list.find((ele) => {
-        return ele.id === Number(id);
-    });
+  const restaurant = restaurant_list.find(
+    (item) => item.id === Number(id)
+  );
 
-    if (!restaurant) {
-        return <h2 className="not-found">Restaurant Not Found!</h2>;
-    }
+  const menuItems = food_list.filter(
+    (item) => item.restaurantId === Number(id)
+  );
 
-    return (
-        <div className="restaurant-details">
+  if (!restaurant) {
+    return <h2 className="rd-not-found">Restaurant not found</h2>;
+  }
 
-            {/* Restaurant Image */}
-            <div className="details-banner">
-                <img src={restaurant.image} alt={restaurant.name} />
+  return (
+    <div className="rd-page">
 
-                {restaurant.offer && (
-                    <span className="offer-tag">
-                        {restaurant.offer}
-                    </span>
-                )}
-            </div>
+      {/* Restaurant Hero */}
+      <section className="rd-hero">
+        <img
+          src={restaurant.image}
+          alt={restaurant.name}
+          className="rd-hero-image"
+        />
 
-            {/* Restaurant Information */}
-            <div className="details-content">
-
-                <div className="details-top">
-                    <div>
-                        <h1>{restaurant.name}</h1>
-
-                        <p className="cuisine">
-                            {restaurant.cuisines.join(" • ")}
-                        </p>
-                    </div>
-
-                    {restaurant.featured && (
-                        <span className="featured-tag">
-                            ★ Featured Restaurant
-                        </span>
-                    )}
-                </div>
-
-                {/* Restaurant Stats */}
-                <div className="restaurant-stats">
-
-                    <div className="stat-item">
-                        <span className="stat-icon">★</span>
-                        <div>
-                            <h3>{restaurant.rating}</h3>
-                            <p>Rating</p>
-                        </div>
-                    </div>
-
-                    <div className="stat-item">
-                        <span className="stat-icon">◷</span>
-                        <div>
-                            <h3>{restaurant.deliveryTime}</h3>
-                            <p>Delivery Time</p>
-                        </div>
-                    </div>
-
-                    <div className="stat-item">
-                        <span className="stat-icon">₹</span>
-                        <div>
-                            <h3>₹{restaurant.priceForTwo}</h3>
-                            <p>Price for Two</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                {/* Additional Information */}
-                <div className="restaurant-info">
-
-                    <div className="info-item">
-                        <h3>📍 Location</h3>
-                        <p>{restaurant.location}</p>
-                    </div>
-
-                    <div className="info-item">
-                        <h3>🍽 Food Type</h3>
-                        <p>{restaurant.foodType}</p>
-                    </div>
-
-                    <div className="info-item">
-                        <h3>🍕 Menu Category</h3>
-                        <p>{restaurant.menuCategories}</p>
-                    </div>
-
-                    <div className="info-item">
-                        <h3>🍴 Available Food Items</h3>
-                        <p>{restaurant.foodItems.length} Items Available</p>
-                    </div>
-
-                </div>
-
-            </div>
+        <div className="rd-hero-overlay">
+          <span className="rd-offer">{restaurant.offer}</span>
+          <h1>{restaurant.name}</h1>
+          <p>{restaurant.cuisines?.join(" • ")}</p>
         </div>
-    );
+      </section>
+
+      {/* Restaurant Information */}
+      <section className="rd-info">
+        <div className="rd-info-item">
+          <span className="rd-info-icon">⭐</span>
+          <div>
+            <h4>{restaurant.rating}</h4>
+            <p>Rating</p>
+          </div>
+        </div>
+
+        <div className="rd-info-item">
+          <span className="rd-info-icon">🕒</span>
+          <div>
+            <h4>{restaurant.deliveryTime}</h4>
+            <p>Delivery Time</p>
+          </div>
+        </div>
+
+        <div className="rd-info-item">
+          <span className="rd-info-icon">₹</span>
+          <div>
+            <h4>{restaurant.priceForTwo}</h4>
+            <p>Price for Two</p>
+          </div>
+        </div>
+
+        <div className="rd-info-item">
+          <span className="rd-info-icon">📍</span>
+          <div>
+            <h4>{restaurant.location}</h4>
+            <p>Location</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Food Menu */}
+      <section className="rd-menu-section">
+
+        <div className="rd-menu-heading">
+          <p>FRESH AND DELICIOUS</p>
+          <h2>Explore Our <span>Menu</span></h2>
+          <div className="rd-heading-line"></div>
+        </div>
+
+        {menuItems.length > 0 ? (
+          <div className="rd-food-list">
+
+            {menuItems.map((item) => (
+              <article className="rd-food-card" key={item.id}>
+
+                <div className="rd-food-visual">
+                  <img src={item.image} alt={item.name} />
+
+                  {item.category && (
+                    <span className="rd-food-category">
+                      {item.category}
+                    </span>
+                  )}
+
+                  <button className="rd-add-button" onClick={()=> addToCart(item.id)}>
+                    ADD <span>+</span>
+                  </button>
+                </div>
+
+                <div className="rd-food-content">
+
+                  <div className="rd-food-title-row">
+                    <h3>{item.name}</h3>
+                    <h4>₹{item.price}</h4>
+                  </div>
+
+                  <p>{item.description}</p>
+
+                </div>
+
+              </article>
+            ))}
+
+          </div>
+        ) : (
+          <p className="rd-empty-menu">
+            No food items available for this restaurant.
+          </p>
+        )}
+
+      </section>
+
+    </div>
+  );
 };
 
 export default RestaurantDetails;
