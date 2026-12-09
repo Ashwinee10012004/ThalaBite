@@ -1,6 +1,7 @@
 
 import { useNavigate } from "react-router-dom";
 import "./RestaurantItem.css";
+import { Star } from "lucide-react";
 
 const RestaurantItem = ({ data }) => {
   const navigate=useNavigate()
@@ -46,7 +47,8 @@ const RestaurantItem = ({ data }) => {
           <h2>{name}</h2>
 
           <span className="restaurant-rating">
-            ★ {rating}
+                        <Star size={14} />
+{rating}
           </span>
         </div>
 

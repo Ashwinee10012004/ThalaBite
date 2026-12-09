@@ -1,0 +1,272 @@
+
+.hero {
+    width: 90%;
+    max-width: 1300px;
+    min-height: 570px;
+    margin: 30px auto 60px;
+    padding: 55px 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: #FFF7F0;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+/* LEFT CONTENT */
+
+.hero-content {
+    flex: 1;
+    max-width: 570px;
+}
+
+.welcome {
+    display: inline-block;
+    color: #E85D04;
+    background: #FFE8D6;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 {
+    color: #252525;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #E85D04;
+}
+
+.hero-description {
+    max-width: 490px;
+    color: #6B6B6B;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-btn {
+    border: none;
+    outline: none;
+    background: #E85D04;
+    color: #FFFFFF;
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 7px 18px rgba(232, 93, 4, 0.2);
+}
+
+.menu-btn span {
+    margin-left: 10px;
+    font-size: 19px;
+}
+
+.menu-btn:hover {
+    background: #C94C00;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(232, 93, 4, 0.3);
+}
+
+/* FEATURES */
+
+.hero-features {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 38px;
+}
+
+.hero-features div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #454545;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero-features span {
+    font-size: 19px;
+}
+
+/* RIGHT IMAGE */
+
+.hero-image {
+    flex: 1;
+    max-width: 520px;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-bg {
+    position: absolute;
+    width: 90%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #FFE0C7;
+}
+
+.hero-image img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    height: 430px;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.12));
+    animation: heroFloat 4s ease-in-out infinite;
+}
+
+.food-tag {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 0;
+    background: #FFFFFF;
+    color: #454545;
+    padding: 13px 19px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.food-tag span {
+    margin-right: 7px;
+}
+
+/* IMAGE ANIMATION */
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .hero {
+        padding: 45px 35px;
+        gap: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    .hero-features {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero {
+        width: 92%;
+        padding: 40px 25px;
+        margin-top: 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .welcome {
+        font-size: 11px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-features {
+        justify-content: center;
+        gap: 16px;
+        margin-top: 28px;
+    }
+
+    .hero-features div {
+        font-size: 12px;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .hero-image img {
+        height: 300px;
+    }
+
+    .food-tag {
+        bottom: 10px;
+        left: 5px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero {
+        padding: 35px 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-features {
+        gap: 12px;
+    }
+
+    .hero-features div {
+        font-size: 11px;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+}

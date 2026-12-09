@@ -1,13 +1,21 @@
 
 import { useParams } from "react-router-dom";
-import { restaurant_list, food_list } from "../../assets/frontend_assets/assets";
+import { restaurant_list,food_list } from "../../assets/frontend_assets/assets.js";
 import "./RestaurantDetails.css";
 import { useContext } from "react";
 import { CartContextData } from "../../Context/CartContext";
 
+import {
+  Star,
+  Clock3,
+  IndianRupee,
+  MapPin,
+  Plus
+} from "lucide-react";
+
 const RestaurantDetails = () => {
   const { id } = useParams();
-  const {addToCart}=useContext(CartContextData)
+  const { addToCart,decreaseQuantity,cartItems } = useContext(CartContextData);
 
   const restaurant = restaurant_list.find(
     (item) => item.id === Number(id)
@@ -41,8 +49,11 @@ const RestaurantDetails = () => {
 
       {/* Restaurant Information */}
       <section className="rd-info">
+
         <div className="rd-info-item">
-          <span className="rd-info-icon">⭐</span>
+          <span className="rd-info-icon">
+            <Star size={23} />
+          </span>
           <div>
             <h4>{restaurant.rating}</h4>
             <p>Rating</p>
@@ -50,7 +61,9 @@ const RestaurantDetails = () => {
         </div>
 
         <div className="rd-info-item">
-          <span className="rd-info-icon">🕒</span>
+          <span className="rd-info-icon">
+            <Clock3 size={23} />
+          </span>
           <div>
             <h4>{restaurant.deliveryTime}</h4>
             <p>Delivery Time</p>
@@ -58,7 +71,9 @@ const RestaurantDetails = () => {
         </div>
 
         <div className="rd-info-item">
-          <span className="rd-info-icon">₹</span>
+          <span className="rd-info-icon">
+            <IndianRupee size={23} />
+          </span>
           <div>
             <h4>{restaurant.priceForTwo}</h4>
             <p>Price for Two</p>
@@ -66,12 +81,15 @@ const RestaurantDetails = () => {
         </div>
 
         <div className="rd-info-item">
-          <span className="rd-info-icon">📍</span>
+          <span className="rd-info-icon">
+            <MapPin size={23} />
+          </span>
           <div>
             <h4>{restaurant.location}</h4>
             <p>Location</p>
           </div>
         </div>
+
       </section>
 
       {/* Food Menu */}
@@ -98,9 +116,21 @@ const RestaurantDetails = () => {
                     </span>
                   )}
 
-                  <button className="rd-add-button" onClick={()=> addToCart(item.id)}>
-                    ADD <span>+</span>
+                 {
+                  !cartItems[item.id]?
+                   <button
+                    className="rd-add-button"
+                    onClick={() => addToCart(item.id)}
+                  >
+                    ADD <Plus size={17} />
                   </button>
+                  :
+                  <div>
+                    <button onClick={()=> decreaseQuantity(item.id)}>-</button>
+                    <span>{cartItems[item.id]}</span>
+                    <button onClick={()=> addToCart(item.id)}>+</button>
+                  </div>
+                 }
                 </div>
 
                 <div className="rd-food-content">

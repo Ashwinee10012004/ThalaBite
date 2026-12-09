@@ -1,36 +1,101 @@
 
 import "./Navbar.css";
 import { NavLink } from "react-router-dom";
-import { assets } from "../../assets/frontend_assets/assets";
 import { useContext, useState } from "react";
+import {
+  ShoppingCart,
+  UserRound,
+  LogIn,
+  LogOut,
+  Headset
+} from "lucide-react";
+
 import AuthModal from "../AuthModal/AuthModal";
 import { CartContextData } from "../../Context/CartContext";
+import { AuthContextData } from "../../Context/AuthContext";
 
-function Navbar() {
-  const[isModalOpen, setIsModalOpen]=useState(false)
-  const {cartItems} =useContext(CartContextData)
+const Navbar = () => {
+  const { totalItems } = useContext(CartContextData);
+  const { user, logout } = useContext(AuthContextData);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <nav className="navbar">
-
-      <div className="logo">
-        <img src={assets.logo} alt="" />
+    <>
+      <div className="top-bar">
+        <p>Good Food, Delivered Fresh <span>♥</span></p>
+        <div className="top-support">
+          <Headset size={14} />
+          <span>24/7 Support</span>
+        </div>
       </div>
 
-      <div className="nav-links">
-        <NavLink to="/">Home</NavLink> 
-        <NavLink to="/restaurant">Restaurant</NavLink>
-        <NavLink to="/cart">Cart{cartItems.length}</NavLink>
-        <NavLink to="/profile">Profile</NavLink>
-        <button id="login-btn" onClick={()=> setIsModalOpen(true)}>Login</button>
+      <nav className="navbar">
 
-        {
-          isModalOpen && <AuthModal/>
-        }
-      </div>
+        <NavLink to="/" className="nav-brand">
+          <span className="brand-icon">T</span>
+          <span className="brand-name">
+            Thala<span>Bite</span>
+            <small>FOOD & RESTAURANT</small>
+          </span>
+        </NavLink>
 
-    </nav>
+        <div className="nav-links">
+          <NavLink to="/" end className="nav-item">
+            Home
+          </NavLink>
+
+          <NavLink to="/restaurant" className="nav-item">
+            Menu
+          </NavLink>
+
+          <NavLink to="/restaurant" className="nav-item">
+            Restaurants
+          </NavLink>
+
+          <NavLink to="/cart" className="nav-item">
+            Offers
+          </NavLink>
+        </div>
+
+        <div className="nav-actions">
+
+          <NavLink to="/cart" className="nav-icon cart-icon">
+            <ShoppingCart size={21} />
+            {totalItems > 0 && (
+              <span className="cart-count">{totalItems}</span>
+            )}
+          </NavLink>
+
+          {user ? (
+            <>
+              <NavLink to="/profile" className="nav-icon">
+                <UserRound size={21} />
+              </NavLink>
+
+              <button className="login-btn logout-btn" onClick={logout}>
+                <LogOut size={17} />
+                Logout
+              </button>
+            </>
+          ) : (
+            <button
+              className="login-btn"
+              onClick={() => setIsModalOpen(true)}
+            >
+              <LogIn size={17} />
+              Login
+            </button>
+          )}
+
+        </div>
+      </nav>
+
+      {isModalOpen && (
+        <AuthModal onClose={() => setIsModalOpen(false)} />
+      )}
+    </>
   );
-}
+};
 
 export default Navbar;

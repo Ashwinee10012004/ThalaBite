@@ -1,19 +1,229 @@
-.overlay{
-    position: absolute;
-    top: 0;
-    left: 0;
+
+.overlay {
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100vh;
-    background-color: rgba(0,0,0,0.2);
-    z-index: 100;
+    background: rgba(15, 15, 25, 0.65);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    padding: 15px;
 }
-.modal-card{
-    height: 75%;
-    width: 30%;
-    background-color: white;
-    box-shadow: 0px 0px 5px 2px rgba(0,0,0,0.2);
-    border-radius: 20px;
+
+.modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 22px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: modalAnimation 0.3s ease;
+}
+
+@keyframes modalAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Close Button */
+
+.close-btn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    border: none;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    color: #e63946;
+    transform: rotate(90deg);
+}
+
+/* Header */
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0e8;
+    color: #f26a2e;
+    border-radius: 50%;
+}
+
+.auth-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.auth-header p {
+    font-size: 14px;
+    color: #888;
+}
+
+/* Form */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    height: 52px;
+    padding: 0 15px;
+
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+
+    color: #999;
+    background: #fafafa;
+
+    transition: 0.3s;
+}
+
+.input-group:focus-within {
+    border-color: #f26a2e;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(242, 106, 46, 0.1);
+}
+
+.input-group input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 14px;
+    color: #333;
+}
+
+.input-group input::placeholder {
+    color: #aaa;
+}
+
+/* Submit Button */
+
+.auth-submit {
+    height: 52px;
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #ff784e, #f04b24);
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.3s;
+    margin-top: 5px;
+}
+
+.auth-submit:hover {
+    background: linear-gradient(135deg, #f04b24, #d93618);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(240, 75, 36, 0.25);
+}
+
+/* Cancel Button */
+
+.auth-cancel {
+    height: 48px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    background: white;
+    color: #555;
+
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.auth-cancel:hover {
+    background: #f5f5f5;
+    border-color: #aaa;
+}
+
+/* Footer */
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.auth-footer p {
+    font-size: 14px;
+    color: #777;
+}
+
+.auth-footer span {
+    color: #f04b24;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-footer span:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .modal-card {
+        max-width: 100%;
+        padding: 35px 22px;
+        border-radius: 18px;
+    }
+
+    .auth-header h2 {
+        font-size: 24px;
+    }
+
+    .auth-header p {
+        font-size: 13px;
+    }
 }
